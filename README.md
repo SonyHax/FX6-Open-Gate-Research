@@ -24,6 +24,21 @@ Complete source code, Unicorn-verified Open Gate / 3:2 Playback / 4.2K MXF desig
 - `cpapp-b.bin` `CP_HDMI_DBG_BASE`: `0x016f08bc` *(128B-aligned DMA `0x016f0880`)* · `CP_SSRW_DESC`: `0x013af9d0` · `CP_SYNCRAW_META`: `0x0163b29c` · `CP_OUTSZ_4K`: `0x01626bac` · `CP_REC_08C0_L`: `0x00d5f5a6`
 - `av-cam.bin` `avdec32` sentinel: `0x00b9514c` · threshold sites: `0x1d1388`, `0x21bed0`, `0x21bf94`, `0x21c31c`, `0x21f800`
 
+
+## Verified ILME-FX6 Physical Button Map (`appFw.so` @ `0x224e9f8`)
+
+Core Multi-Selector (`UP 0x0003`, `DOWN 0x0030`, `LEFT 0x0015`, `RIGHT 0x01AF`, `ENTER 0x01AC`), `MENU` (`0x01AB`), and Body `REC` (`0x01F0`) match FX3. Cinema Line body controls differ and are mapped natively:
+
+- **Internal RAW (`internal-raw/`)**: Auto-syncs to **any REC button** (Body `REC`, Top Handle `REC`, or Smart Grip `REC` via `libmpr.so`), plus manual toggle on **`CANCEL/BACK` (`0x719A`)** or **`CLIP FLAG` (`0x71C1`)** *(FX6 has no Trash/Delete button)*.
+- **Native DOOM (`doom/`)**:
+  - **Move / Turn**: Multi-Selector (`UP`/`DOWN`/`LEFT`/`RIGHT`)
+  - **Fire**: Body `REC` (`0x01F0`) or Handle/Grip `REC` (`0x7062`)
+  - **OK / Use / Open Doors**: Multi-Selector Push (`0x01AC`), SEL/SET Dial Push (`0x7023`), `ASSIGN 4` (`0x7048`), or `PUSH AUTO FOCUS` (`0x7060`)
+  - **Strafe L / R**: `ASSIGN 1` (`0x7045`) / `ASSIGN 2` (`0x7046`) or Zoom Rocker (`0x7151`/`0x7150`)
+  - **Next Weapon**: `ASSIGN 3` (`0x7047`) · **Run**: `ASSIGN 5`/`6` (`0x7049`/`0x704A`)
+  - **Automap**: `DISPLAY` (`0x71A1`) · **Confirm Yes**: `THUMBNAIL` (`0x71A3`) · **Menu/Esc**: `MENU` (`0x01AB`)
+  - **Clean Exit**: Hold **`CANCEL/BACK` (`0x719A`)** (1.5 s) or press **`MENU` + `CANCEL/BACK`**
+
 ## Quick Start (macOS)
 
 1. Double-click **`SETUP_MAC.command`** in the repository root (creates `.venv`, installs `pyusb`/`libusb-package`/`pycryptodomex`, and runs all offline self-tests).

@@ -68,13 +68,21 @@ extern void I_ShutdownSound(void);
 #define FX3_KC_TELE               0x000001f5u
 #define FX3_KC_PLAY               0x000001f7u
 #define FX3_KC_DELETE             0x000001f8u
-#define FX3_KC_C1                 0x00000066u
-#define FX3_KC_FN                 0x00007095u
-#define FX3_KC_C2                 0x000070e7u
-#define FX3_KC_C3                 0x000070ecu
-#define FX3_KC_C5                 0x00007049u
-#define FX3_KC_C6                 0x0000704au
-#define FX3_KC_AFON               0x0f000004u
+/* Verified Sony ILME-FX6 Ver. 6.02 physical keycodes (appFw.so @ 0x224e9f8) */
+#define FX6_KC_2ND_REC            0x00007062u  /* Handle / Smart Grip REC (2ND_SS) */
+#define FX6_KC_DIAL_PUSH          0x00007023u  /* SEL/SET dial push (KURU_PON) */
+#define FX6_KC_ASSIGN1            0x00007045u  /* ASSIGN 1 */
+#define FX6_KC_ASSIGN2            0x00007046u  /* ASSIGN 2 */
+#define FX6_KC_ASSIGN3            0x00007047u  /* ASSIGN 3 */
+#define FX6_KC_ASSIGN4            0x00007048u  /* ASSIGN 4 */
+#define FX6_KC_ASSIGN5            0x00007049u  /* ASSIGN 5 */
+#define FX6_KC_ASSIGN6            0x0000704au  /* ASSIGN 6 */
+#define FX6_KC_ONEPUSH_AF         0x00007060u  /* PUSH AUTO FOCUS */
+#define FX6_KC_ZOOM_TELE          0x00007150u  /* Handle/Grip Zoom Tele */
+#define FX6_KC_ZOOM_WIDE          0x00007151u  /* Handle/Grip Zoom Wide */
+#define FX6_KC_CANCEL             0x0000719au  /* CANCEL / BACK (FX6 exit key!) */
+#define FX6_KC_DISPLAY            0x000071a1u  /* DISPLAY */
+#define FX6_KC_THUMBNAIL          0x000071a3u  /* THUMBNAIL */
 
 /* RGBA4444 helper: (R<<12)|(G<<8)|(B<<4)|A */
 #define RGBA4444(r4, g4, b4, a4) \
@@ -232,20 +240,20 @@ static void draw_chrome(uint16_t *dst) {
     draw_text(dst, 240, 16, g_last_btn, bcol, 1);
 
     if (g_exit_hold_pct > 0) {
-        draw_text(dst, 430, 8, "EXITING TO FX3...", COL_RED, 1);
+        draw_text(dst, 430, 8, "EXITING TO FX6...", COL_RED, 1);
         draw_rect(dst, 430, 20, 196, 10, COL_BLACK);
         uint32_t fill_w = (uint32_t)((192 * g_exit_hold_pct) / 100);
         if (fill_w > 192) fill_w = 192;
         draw_rect(dst, 432, 22, fill_w, 6, COL_RED);
     } else {
-        draw_text(dst, 444, 16, "HOLD [TRASH] = EXIT", COL_GRAY, 1);
+        draw_text(dst, 436, 16, "HOLD [CANCEL] = EXIT", COL_GRAY, 1);
     }
 
     /* Bottom matte (440..479) */
     draw_rect(dst, 0, 440, FX3_OSD_W, 2, COL_RED_DIM);
     draw_rect(dst, 0, 442, FX3_OSD_W, FX3_MATTE_H - 2, COL_BAR_BG);
     draw_text(dst, 10, 450, "WHEEL:MOVE/TURN  ZOOM W/T:STRAFE  REC:FIRE  CTR/FN:OK/USE", COL_WHITE, 1);
-    draw_text(dst, 10, 464, "MENU:ESC/NO  C1:NEXT WPN  C2:MAP  C3:RUN  PLAY:YES  TRASH:EXIT", COL_GRAY, 1);
+    draw_text(dst, 10, 464, "MENU:ESC  A1/A2:STRF  A3:WPN  A4:USE  A5:RUN  DISP:MAP  CANCEL:EXIT", COL_GRAY, 1);
 }
 
 /* Convert 320x200 RGB888 (0x00RRGGBB) DG_ScreenBuffer -> 640x400 RGBA4444 @ y=40..439 */
@@ -442,23 +450,29 @@ typedef struct {
 } fx3_key_map_t;
 
 static fx3_key_map_t g_keys[] = {
-    { FX3_KC_UP,      "BTN:UP",      KEY_UPARROW,    0xFFFFFFFFu, 0, 0, 0 },
-    { FX3_KC_DOWN,    "BTN:DOWN",    KEY_DOWNARROW,  0xFFFFFFFFu, 0, 0, 0 },
-    { FX3_KC_LEFT,    "BTN:LEFT",    KEY_LEFTARROW,  0xFFFFFFFFu, 0, 0, 0 },
-    { FX3_KC_RIGHT,   "BTN:RIGHT",   KEY_RIGHTARROW, 0xFFFFFFFFu, 0, 0, 0 },
-    { FX3_KC_WIDE,    "BTN:STRF-L",  KEY_STRAFE_L,   0xFFFFFFFFu, 0, 0, 0 },
-    { FX3_KC_TELE,    "BTN:STRF-R",  KEY_STRAFE_R,   0xFFFFFFFFu, 0, 0, 0 },
-    { FX3_KC_REC,     "BTN:FIRE",    KEY_FIRE,       0xFFFFFFFFu, 0, 0, 0 },
-    { FX3_KC_ENTER,   "BTN:OK/USE",  KEY_ENTER,      0xFFFFFFFFu, 0, 0, 0 },
-    { FX3_KC_FN,      "BTN:USE",     KEY_USE,        0xFFFFFFFFu, 0, 0, 0 },
-    { FX3_KC_AFON,    "BTN:USE",     KEY_USE,        0xFFFFFFFFu, 0, 0, 0 },
-    { FX3_KC_MENU,    "BTN:MENU",    KEY_ESCAPE,     0xFFFFFFFFu, 0, 0, 0 },
-    { FX3_KC_C2,      "BTN:MAP",     KEY_TAB,        0xFFFFFFFFu, 0, 0, 0 },
-    { FX3_KC_C3,      "BTN:RUN",     KEY_RSHIFT,     0xFFFFFFFFu, 0, 0, 0 },
-    { FX3_KC_C5,      "BTN:RUN",     KEY_RSHIFT,     0xFFFFFFFFu, 0, 0, 0 },
-    { FX3_KC_PLAY,    "BTN:YES",     'y',            0xFFFFFFFFu, 0, 0, 0 },
-    { FX3_KC_C1,      "BTN:WEAPON",  0,              0xFFFFFFFFu, 0, 1, 0 },
-    { FX3_KC_DELETE,  "BTN:TRASH",   0,              0xFFFFFFFFu, 0, 0, 1 },
+    { FX3_KC_UP,         "BTN:UP",      KEY_UPARROW,    0xFFFFFFFFu, 0, 0, 0 },
+    { FX3_KC_DOWN,       "BTN:DOWN",    KEY_DOWNARROW,  0xFFFFFFFFu, 0, 0, 0 },
+    { FX3_KC_LEFT,       "BTN:LEFT",    KEY_LEFTARROW,  0xFFFFFFFFu, 0, 0, 0 },
+    { FX3_KC_RIGHT,      "BTN:RIGHT",   KEY_RIGHTARROW, 0xFFFFFFFFu, 0, 0, 0 },
+    { FX6_KC_ASSIGN1,    "BTN:STRF-L",  KEY_STRAFE_L,   0xFFFFFFFFu, 0, 0, 0 },
+    { FX6_KC_ASSIGN2,    "BTN:STRF-R",  KEY_STRAFE_R,   0xFFFFFFFFu, 0, 0, 0 },
+    { FX6_KC_ZOOM_WIDE,  "BTN:STRF-L",  KEY_STRAFE_L,   0xFFFFFFFFu, 0, 0, 0 },
+    { FX6_KC_ZOOM_TELE,  "BTN:STRF-R",  KEY_STRAFE_R,   0xFFFFFFFFu, 0, 0, 0 },
+    { FX3_KC_WIDE,       "BTN:STRF-L",  KEY_STRAFE_L,   0xFFFFFFFFu, 0, 0, 0 },
+    { FX3_KC_TELE,       "BTN:STRF-R",  KEY_STRAFE_R,   0xFFFFFFFFu, 0, 0, 0 },
+    { FX3_KC_REC,        "BTN:FIRE",    KEY_FIRE,       0xFFFFFFFFu, 0, 0, 0 },
+    { FX6_KC_2ND_REC,    "BTN:FIRE",    KEY_FIRE,       0xFFFFFFFFu, 0, 0, 0 },
+    { FX3_KC_ENTER,      "BTN:OK/USE",  KEY_ENTER,      0xFFFFFFFFu, 0, 0, 0 },
+    { FX6_KC_DIAL_PUSH,  "BTN:OK/USE",  KEY_ENTER,      0xFFFFFFFFu, 0, 0, 0 },
+    { FX6_KC_ASSIGN4,    "BTN:USE",     KEY_USE,        0xFFFFFFFFu, 0, 0, 0 },
+    { FX6_KC_ONEPUSH_AF, "BTN:USE",     KEY_USE,        0xFFFFFFFFu, 0, 0, 0 },
+    { FX3_KC_MENU,       "BTN:MENU",    KEY_ESCAPE,     0xFFFFFFFFu, 0, 0, 0 },
+    { FX6_KC_DISPLAY,    "BTN:MAP",     KEY_TAB,        0xFFFFFFFFu, 0, 0, 0 },
+    { FX6_KC_ASSIGN5,    "BTN:RUN",     KEY_RSHIFT,     0xFFFFFFFFu, 0, 0, 0 },
+    { FX6_KC_ASSIGN6,    "BTN:RUN",     KEY_RSHIFT,     0xFFFFFFFFu, 0, 0, 0 },
+    { FX6_KC_THUMBNAIL,  "BTN:YES",     'y',            0xFFFFFFFFu, 0, 0, 0 },
+    { FX6_KC_ASSIGN3,    "BTN:WEAPON",  0,              0xFFFFFFFFu, 0, 1, 0 },
+    { FX6_KC_CANCEL,     "BTN:CANCEL",  0,              0xFFFFFFFFu, 0, 0, 1 },
 };
 #define NUM_FX3_KEYS (sizeof(g_keys) / sizeof(g_keys[0]))
 
@@ -718,7 +732,7 @@ static int fx3_bind_input(void) {
                     if (kc == FX3_KC_POWER && cnt <= 4 && !g_fx3.power_val_addr) {
                         g_fx3.power_val_addr = vaddr;
                     }
-                    if (kc == FX3_KC_C1 && cnt >= 100) {
+                    if ((kc == FX6_KC_ASSIGN1 || kc == FX3_KC_MENU) && cnt >= 100) {
                         node_has_c1 = 1;
                     }
                     if (cnt >= 100) {
@@ -827,7 +841,7 @@ static void fx3_poll_keys(void) {
         int cur = (v == 1u || v == 2u) ? 1 : 0;
 
         if (g_keys[k].kc == FX3_KC_MENU)   menu_held = cur;
-        if (g_keys[k].kc == FX3_KC_DELETE) del_held  = cur;
+        if (g_keys[k].kc == FX6_KC_CANCEL) del_held  = cur;
 
         if (cur != g_keys[k].prev) {
             g_keys[k].prev = cur;
@@ -848,7 +862,7 @@ static void fx3_poll_keys(void) {
             } else if (!g_keys[k].is_exit_key) {
                 kq_push(cur, g_keys[k].doom_key);
                 /* Center button acts as BOTH KEY_ENTER (menus/confirm) and KEY_USE (open doors) */
-                if (g_keys[k].kc == FX3_KC_ENTER) {
+                if (g_keys[k].kc == FX3_KC_ENTER || g_keys[k].kc == FX6_KC_DIAL_PUSH) {
                     kq_push(cur, KEY_USE);
                 }
             }

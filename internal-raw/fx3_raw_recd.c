@@ -61,7 +61,9 @@
 #define FX3_LIBOBJ_INFRA_PTR_OFF  0x00026528ULL  /* FX6 6.02 libInfraInput.so InfraInput */
 #define FX3_LIBOBJ_GRM_PTR_OFF    0x00050778ULL  /* FX6 6.02 libgrm.so FBResourceManager::instance */
 #define FX3_SYSMODE_MOVIE         3u
-#define FX3_KEY_DELETE            0x000001f8u
+#define FX3_KEY_DELETE            0x0000719au  /* FX6 6.02 UIBIZ_KEY_TACT_MENU_CANCEL (CANCEL/BACK button) */
+#define FX6_KEY_CLIP_FLAG         0x000071c1u  /* FX6 6.02 UIBIZ_KEY_TACT_CLIP_FLAG */
+#define FX6_KEY_DELETE_RMT        0x000001f8u  /* LANC / remote DELETE fallback */
 #define FX3_OSD_W                 640u
 #define FX3_OSD_H                 480u
 #define FX3_OSD_BYTES             (FX3_OSD_W * FX3_OSD_H * 2u)
@@ -531,7 +533,8 @@ static void im_find_del_addrs(struct im_info *im) {
                 uint32_t take = (cnt - i > 32u) ? 32u : (cnt - i);
                 if (pread(im->fd_mem, chunk, take * 0x50u, (off_t)(arr + (uint64_t)i * 0x50ULL)) != (ssize_t)(take * 0x50u)) break;
                 for (uint32_t j = 0; j < take; j++) {
-                    if (rd32(chunk + j * 0x50u + 0x04u) == FX3_KEY_DELETE && im->del_count < 8)
+                    uint32_t kc = rd32(chunk + j * 0x50u + 0x04u);
+                    if ((kc == FX3_KEY_DELETE || kc == FX6_KEY_CLIP_FLAG || kc == FX6_KEY_DELETE_RMT) && im->del_count < 8)
                         im->del_addrs[im->del_count++] = arr + (uint64_t)(i + j) * 0x50ULL + 0x14ULL;
                 }
                 i += take;

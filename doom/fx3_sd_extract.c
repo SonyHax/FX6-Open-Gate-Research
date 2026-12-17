@@ -466,7 +466,7 @@ static int scan_all_fx3_devs(const char *out_dir, char *out_wad, size_t wad_cap,
  * after USB unplug so Sony itself tears down the hardware live-view Shutter/ISO/XAVC overlay!) */
 #define FX3_LIBOBJ_INFRA_PTR_OFF 0x00026528ULL
 #define FX3_KC_MENU              0x000001abu
-#define FX3_KC_PLAY              0x000001f7u
+#define FX3_KC_PLAY              0x000071a3u  /* FX6 6.02 UIBIZ_KEY_TACT_THUMBNAIL */
 
 static int find_im_maps(int *out_pid, uint64_t *out_appfw, uint64_t *out_libobj) {
     DIR *d = opendir("/proc");

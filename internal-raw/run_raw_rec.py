@@ -19,7 +19,7 @@ import fx6_run as FX  # noqa: E402
 FIRMWARE = "6.02"
 MODEL = "ILME-FX6"
 LAUNCH_LIB = HERE / "libJit_fx3_raw_launch.so"
-LAUNCH_SHA256 = "9934a12750aa20e5a02e8cb435cc7b7207f5cedde50dc88f17fe892447493797"
+LAUNCH_SHA256 = "0fdb024cabc4d2fa1f788cd499f05802e5d8a436ef2ff5af53ffb303f2de986a"
 DEVINFO = CT6 / "helper_fx6" / "DeviceInfo.xml"
 OUT_ROOT = HERE / "out"
 
