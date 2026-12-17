@@ -1,0 +1,87 @@
+{
+  "design": "avdec32_fx6_v1",
+  "camera": "ILME-FX6",
+  "firmware": "6.02",
+  "av_cam_sha256": "56684d830eab1e304868548746d8275188a925f9e4ab9354560180c31b4a93cf",
+  "code_sites": [
+    {
+      "file_off": "0x1fc344",
+      "old": "b58f8052",
+      "new": "958f8052",
+      "note": "alloc1 id 0x47d -> 0x47c (decode pool)"
+    },
+    {
+      "file_off": "0x1fc3e4",
+      "old": "f48f8052",
+      "new": "d48f8052",
+      "note": "alloc2 id 0x47f -> 0x47e (ES pool)"
+    },
+    {
+      "file_off": "0x1fdd88",
+      "old": "e80b1f32",
+      "new": "a8018052",
+      "note": "10-bit OutputFormat 14 (6/4) -> 13 (5/4 EBC = 12.29 MB)"
+    },
+    {
+      "file_off": "0x2211e4",
+      "old": "e00317aa",
+      "new": "17000014",
+      "note": "10-bit PLAY_PROPERTY_NOTIFY b 0x221240 (ycCompress = 5)"
+    },
+    {
+      "file_off": "0x21bed0",
+      "old": "e9525911",
+      "new": "e9025e11",
+      "note": "imola_dec_state extent_info cutoff -> 10,076,161 (0x369)"
+    },
+    {
+      "file_off": "0x21bf94",
+      "old": "e9525911",
+      "new": "e9025e11",
+      "note": "imola_dec_state extent_info log cutoff -> 10,076,161 (0x369)"
+    },
+    {
+      "file_off": "0x21c31c",
+      "old": "4a515911",
+      "new": "4a015e11",
+      "note": "imola_dec_state yc_unit_type helper cutoff -> 10,076,161 (0x369)"
+    },
+    {
+      "file_off": "0x21f800",
+      "old": "09535911",
+      "new": "09035e11",
+      "note": "imola_dec_state yc_unit_type live cutoff -> 10,076,161 (0x369)"
+    },
+    {
+      "file_off": "0x1d1388",
+      "old": "49515911",
+      "new": "49015e11",
+      "note": "vdt_flow_pcie_read_image cutoff -> 10,076,160 (0x488)"
+    }
+  ],
+  "data_sites": [
+    {
+      "file_off": "0xb9514c",
+      "old": "00107008",
+      "new": "0a1ee010",
+      "note": "decode table row 0: 4096x2160 -> 7690x4320"
+    }
+  ],
+  "guards": [
+    {
+      "file_off": "0xb95150",
+      "len": 16,
+      "bytes": "01020000020000000300070801000000"
+    },
+    {
+      "file_off": "0xb95160",
+      "len": 16,
+      "bytes": "00107008010200000200000003000703"
+    },
+    {
+      "file_off": "0xb95170",
+      "len": 16,
+      "bytes": "01000000800740040102000002000000"
+    }
+  ]
+}

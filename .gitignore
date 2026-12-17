@@ -1,0 +1,26 @@
+# Local Python virtual environments & caches
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Camera run logs / session artifacts
+out/
+**/out/
+build/
+**/build/
+SD_CARD_COPY/
+
+# macOS / OS junk
+.DS_Store
+._*
+Thumbs.db
+
+# Never commit Sony firmware images or copyrighted game WADs
+BODYDATA.DAT
+unpacked/
+*.WAD
+*.wad
+*.dng
+*.DNG
+RAW_POOL.FX3

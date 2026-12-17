@@ -1,0 +1,49 @@
+{
+  "design": "lcd32_fx6_v2",
+  "camera": "ILME-FX6",
+  "firmware": "6.02",
+  "cpapp_sha256": "b432af7212a4f938c690b0e737f4ace7e806d4e543145eb0839f42d478e8def6",
+  "emulated_rect_1280x720": [
+    96,
+    0,
+    1088,
+    720
+  ],
+  "alignment": {
+    "x_mod_32": 0,
+    "w_mod_32": 0,
+    "aspect": 1.5111
+  },
+  "patches": [
+    {
+      "addr": "0x1dbb44",
+      "old": "01000000",
+      "new": "08000000",
+      "note": "panel type 1 -> code 5 (pillarbox fit=2)"
+    },
+    {
+      "addr": "0x1db34e",
+      "old": "09201022",
+      "new": "2d204422",
+      "note": "ratio 45/68 -> (96,0,1088,720) 32-px aligned"
+    },
+    {
+      "addr": "0x60b354",
+      "old": "4ff0030a0826",
+      "new": "4ff0010a0326",
+      "note": "menu 2.0x desqueeze 3/8 -> 1/3 (3:1)"
+    },
+    {
+      "addr": "0x60b35c",
+      "old": "4ff02d0a6826",
+      "new": "4ff0140a2726",
+      "note": "menu 1.3x desqueeze 45/104 -> 20/39 (1.95:1)"
+    },
+    {
+      "addr": "0x60cf42",
+      "old": "0428",
+      "new": "0528",
+      "note": "disable 2.0x center crop"
+    }
+  ]
+}
